@@ -6,6 +6,7 @@ import { getAgentsByCompany } from "@/lib/db";
 import { getRecentAgentRuns } from "@/lib/agent-runs";
 import { listApprovals, type Approval } from "@/lib/approvals";
 import { buildLessonsHelper } from "@/lib/lessons";
+import { getLatestBrief, type DailyBrief } from "@/lib/daily-brief";
 import * as mock from "../_data/mock";
 import type {
   AdminNotification,
@@ -53,6 +54,8 @@ export interface AdminBootstrap {
   notifications: AdminNotification[];
   vaultDocs: VaultDoc[];
   integrations: Integration[];
+  /** MVP+2: the latest daily brief from the CEO agent (null until the first one). */
+  brief: DailyBrief | null;
 }
 
 export async function loadAdminBootstrap(): Promise<AdminBootstrap> {
@@ -70,12 +73,13 @@ export async function loadAdminBootstrap(): Promise<AdminBootstrap> {
       return fallback;
     }
   };
-  const [pendingApprovals, notifications, vaultDocs, roleAgents] = await Promise.all([
+  const [pendingApprovals, notifications, vaultDocs, roleAgents, brief] = await Promise.all([
     // The real inbox (migration 013). Empty is the truth, not a reason to show fixtures.
     safeLoad(() => loadApprovalItems(tenant.firm.id), [] as PendingApproval[]),
     safeLoad(() => loadNotifications(tenant.firm.id), mock.notifications),
     safeLoad(() => loadVaultDocs(tenant.firm.id), mock.vaultDocs),
     safeLoad(() => loadRoleAgents(tenant), mock.roleAgents),
+    HAS_DB ? safeLoad(() => getLatestBrief(tenant.firm.id), null) : Promise.resolve(null),
   ]);
 
   return {
@@ -101,6 +105,7 @@ export async function loadAdminBootstrap(): Promise<AdminBootstrap> {
     notifications,
     vaultDocs,
     integrations: mock.integrations,
+    brief,
   };
 }
 
