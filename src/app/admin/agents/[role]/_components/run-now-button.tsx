@@ -34,7 +34,10 @@ export function RunNowButton({ agentId, disabled }: { agentId: string; disabled?
         return;
       }
       toast({
-        title: `${data.drafts} draft${data.drafts === 1 ? "" : "s"} sent to Approvals`,
+        title:
+          data.drafts > 0
+            ? `${data.drafts} item${data.drafts === 1 ? "" : "s"} sent to Approvals`
+            : "Run complete — nothing needs a decision",
         body: data.summary,
         tone: "success",
       });

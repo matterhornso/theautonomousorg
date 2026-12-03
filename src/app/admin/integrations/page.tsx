@@ -13,6 +13,13 @@ import { resolveTenant } from "../_lib/resolve-tenant";
 import { getLLMConfigForCompany } from "@/lib/llm-router";
 import { getTypefullyConfigForCompany } from "@/lib/typefully";
 import { TypefullyConnect } from "./_components/typefully-connect";
+import { McpConnect } from "./_components/mcp-connect";
+import { getApiKeysByCompany } from "@/lib/db";
+
+function mcpUrl(): string {
+  const base = (process.env.NEXT_PUBLIC_APP_URL ?? "https://www.theautonomous.org").replace(/\/+$/, "");
+  return `${base}/api/mcp`;
+}
 
 const statusMap: Record<
   IntegrationStatus,
@@ -43,7 +50,15 @@ export default async function IntegrationsPage() {
   const tenant = await resolveTenant();
   const llm = await getLLMConfigForCompany(tenant.firm.id);
   const typefully = await getTypefullyConfigForCompany(tenant.firm.id);
-  const connected = integrations.filter((i) => i.status === "connected").length + (typefully ? 1 : 0);
+  const apiKeys = await getApiKeysByCompany(tenant.firm.id).catch(() => []);
+  const mcpKeys = apiKeys.map((k) => ({
+    id: k.id,
+    name: k.name,
+    suffix: k.key_hash.slice(-6),
+    lastUsedAt: k.last_used_at ? new Date(k.last_used_at).toISOString() : null,
+    createdAt: new Date(k.created_at).toISOString(),
+  }));
+  const connected = integrations.filter((i) => i.status === "connected").length + (typefully ? 1 : 0) + (mcpKeys.length ? 1 : 0);
   const needsAttention = integrations.filter(
     (i) => i.status === "needs_auth" || i.status === "stale"
   ).length;
@@ -162,6 +177,16 @@ export default async function IntegrationsPage() {
             <Code>{`apiKey`}</Code> as JSON{" "}
             <Code>{`{ apiKey, baseURL, model }`}</Code>.
           </p>
+        </div>
+      </Section>
+
+      {/* ── Claude Code & Codex (MVP+3) ───────────────────────────── */}
+      <Section
+        title="Claude Code & Codex"
+        description="The agents as an MCP server. Standard agents, your brand's brain: connect once and work as any of them from your terminal, in parallel, with every result landing in Approvals."
+      >
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <McpConnect companyId={tenant.firm.id} mcpUrl={mcpUrl()} initialKeys={mcpKeys} />
         </div>
       </Section>
 

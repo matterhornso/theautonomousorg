@@ -39,6 +39,7 @@ const isProtectedRoute = createRouteMatcher([
   //   /api/messaging/*        — inbound WhatsApp/Telegram webhooks (HMAC / secret-token)
   //   /api/billing/webhook    — Stripe signature-verified
   //   /api/cron/*             — CRON_SECRET (constant-time, header-only)
+  //   /api/mcp                — workspace API key (Bearer ta_live_...), the MCP server for Claude Code / Codex
   //   /api/integrations/tally — bearer + cert fingerprint
   //   /api/webhooks/*         — per-webhook HMAC
   //   /api/admin/register-*   — INTERNAL_SECRET
