@@ -25,7 +25,7 @@ In:
 
 Out (the next increments, in order):
 - MVP+1 (built, see below): approved posts are pushed to Typefully (first real external execution).
-- MVP+2: the daily brief, on the dashboard and Telegram.
+- MVP+2 (built, see below): the daily brief, on the dashboard and Telegram.
 - MVP+3: homepage repositioning to "the AI OS for D2C brands."
 - Everything else in the full plan.
 
@@ -70,3 +70,15 @@ The founder's yes is the permission; after the yes, the platform acts. First exe
 - Integrations page: a Publishing section with the Typefully card (connect, pick the social set if the key has several, choose the mode, disconnect). Approvals page: the Decided list shows Typefully draft / Scheduled / Published with a link, Post by hand with the copy, or Push failed with Retry.
 
 Founder steps to turn it on: apply migration 014, create a Typefully v2 API key (Settings → API), paste it under Integrations → Publishing, approve a draft.
+
+## MVP+2: the daily brief (built)
+
+Once a day the CEO agent reads what the workforce did and writes the founder a short plain-English brief in Soma's reporting shape: Done / Next / Blocked / Need from you / By. It shows at the top of the dashboard and is sent to the founder's Telegram.
+
+- `migrations/015_briefs.sql`: one brief per company per local day (`for_date`, default timezone Asia/Kolkata), with headline, the five sections, the plain-text body that went to Telegram, a snapshot of the facts it was written from, and delivery stamps. Regenerating replaces the day's brief.
+- `src/lib/daily-brief.ts`: gathers facts from the platform's own records (agent runs in the last 24 hours, pending approvals and their age, decisions and their publish results, open alerts). The model only words the facts and is told not to invent anything. If the model fails, a deterministic brief is written from the same facts, so the founder always gets one. Each brief is also an `agent_runs` row for the CEO agent.
+- Delivery: every Telegram chat enrolled as a broadcast admin for the company (`/register <code>` in the bot) receives the plain-text brief through the tenant's bot.
+- `POST /api/brief/run`: write today's brief now and send it. `GET|POST /api/cron/daily-brief` (CRON_SECRET): writes and delivers for every workspace with agents, once per local day, `?force=1` rewrites.
+- Dashboard: the brief card at the top of Overview with the five sections, "Sent to Telegram" or "Dashboard only", and a Write / Rewrite button.
+
+Founder steps to turn it on: apply migration 015; schedule `GET /api/cron/daily-brief` with the CRON_SECRET header at 06:00 IST (`30 0 * * *` UTC) on Railway; send `/register <BROADCAST_ADMIN_CODE>` to the workspace Telegram bot once so the brief has somewhere to go.

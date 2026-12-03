@@ -19,9 +19,10 @@ import {
 } from "./_components/icons";
 import { slugify, type RunStatus } from "./_data/mock";
 import { loadAdminBootstrap } from "./_lib/admin-data";
+import { DailyBriefCard } from "./_components/daily-brief-card";
 
 export default async function AdminOverviewPage() {
-  const { firm, roleAgents, recentRuns, pendingApprovals, notifications } =
+  const { firm, roleAgents, recentRuns, pendingApprovals, notifications, brief } =
     await loadAdminBootstrap();
   const enabledAgents = roleAgents.filter((a) => a.enabled).length;
   const totalRuns7d = roleAgents.reduce((sum, a) => sum + a.runs7d, 0);
@@ -49,6 +50,9 @@ export default async function AdminOverviewPage() {
           </>
         }
       />
+
+      {/* ── Daily brief (MVP+2) ──────────────────────────────────────── */}
+      <DailyBriefCard companyId={firm.id} brief={brief} />
 
       {/* ── Live run strip ───────────────────────────────────────────── */}
       {liveRun && (
