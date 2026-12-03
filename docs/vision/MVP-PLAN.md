@@ -82,3 +82,24 @@ Once a day the CEO agent reads what the workforce did and writes the founder a s
 - Dashboard: the brief card at the top of Overview with the five sections, "Sent to Telegram" or "Dashboard only", and a Write / Rewrite button.
 
 Founder steps to turn it on: apply migration 015; schedule `GET /api/cron/daily-brief` with the CRON_SECRET header at 06:00 IST (`30 0 * * *` UTC) on Railway; send `/register <BROADCAST_ADMIN_CODE>` to the workspace Telegram bot once so the brief has somewhere to go.
+
+## MVP+3: the agents as an MCP server (built)
+
+The founder's real workflow today is to open Claude Code or Codex and type "act as Soma's marketing" or "do the finance reconciliation", then paste in the context by hand. MVP+3 removes that step. The Autonomous becomes an MCP server: connect it once, and the six standard agents are available inside Claude Code and Codex with their own context, memory, connectors and approval queue. Work can run in parallel in several terminals, and everything still lands in the one place the founder decides from.
+
+The USP, stated plainly: the agents are standard, the brain is yours. The roles (CEO, Marketing, Sales, Finance, Supply chain, Operations) are defined once for every D2C brand, with a mandate, what they own and produce, which connectors they use and which guardrails they never cross. What makes them *Soma's* agents is the tenant's brain: the brand rules, memory, lessons, approvals and connected tools the platform already holds. The context pack an agent gets is standard spec + tenant brain, the same whether the platform runs it or Claude Code does.
+
+What was built:
+
+- `src/lib/standard-agents.ts`: the six standard D2C roles, brand-agnostic. Role lookup accepts the label or a slug ("supply chain", "supply", "ops").
+- `src/lib/agent-context.ts`: the context pack for a role: standard spec, the tenant's brand brain (system prompt, company context, memory, lessons), what is pending for that role, recent runs, connected services, and how to hand work back. Rendered as one Markdown document.
+- `src/lib/run-agent.ts`: one run path for every role, used by the Run button and by MCP. Marketing drafts social posts (as before); every other role returns reviewable work items, and the ones that need a decision become approvals.
+- `src/lib/mcp-server.ts` and `POST /api/mcp`: a Streamable HTTP MCP server. Auth is the workspace API key (`Authorization: Bearer ta_live_...`), so one token scopes everything to one tenant. Tools: `list_agents`, `get_agent_context`, `run_agent`, `get_run`, `list_runs`, `list_approvals`, `decide_approval`, `submit_for_approval`, `log_run`, `search_memory`, `remember`, `record_lesson`, `get_daily_brief`, `write_daily_brief`. Prompt: `act_as` (in Claude Code: `/mcp__autonomous__act_as marketing`) loads the role's full context into the session. Resources: `autonomous://agents`, `autonomous://agents/{role}/context`, `autonomous://brief/latest`.
+- Integrations page: a "Claude Code & Codex" section that creates the key, shows it once, and gives the exact `claude mcp add` command and the Codex `config.toml` block. `docs/MCP.md` has the full reference.
+
+Two ways to work, both end in the same approval queue:
+
+1. **Run inside the platform.** `run_agent({role:"marketing", task:"..."})` runs the agent on the workspace's model and returns the approvals it created. Several calls at once run in parallel.
+2. **Work in Claude Code or Codex as the agent.** `act_as marketing` loads the context; the local model does the work with the files, repos and tools it has there; `submit_for_approval` files the result, `log_run` records what was done, `remember` and `record_lesson` update the agent's brain. The daily brief picks all of it up.
+
+Founder steps: merge, redeploy, open Integrations → Claude Code & Codex, create a key, run the `claude mcp add` command it shows (or paste the Codex block), then in Claude Code type `/mcp__autonomous__act_as marketing`. Homepage repositioning moves to MVP+4.
