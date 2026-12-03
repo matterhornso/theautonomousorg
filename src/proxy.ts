@@ -33,6 +33,7 @@ const isProtectedRoute = createRouteMatcher([
   "/api/credits(.*)",
   "/api/leaderboard(.*)",
   "/api/approvals(.*)",
+  "/api/typefully(.*)",
   // Intentionally NOT gated here — these authenticate themselves:
   //   /api/messaging/*        — inbound WhatsApp/Telegram webhooks (HMAC / secret-token)
   //   /api/billing/webhook    — Stripe signature-verified

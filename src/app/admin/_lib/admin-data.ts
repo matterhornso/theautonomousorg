@@ -394,9 +394,15 @@ export interface ResolvedApproval {
   id: string;
   role: string;
   title: string;
+  body: string;
   status: "approved" | "rejected";
   note?: string;
   decidedAt: Date;
+  /** MVP+1: what happened after the yes (see publish-approval.ts). */
+  publishStatus?: "pending" | "published" | "manual" | "failed";
+  publishUrl?: string;
+  publishError?: string;
+  publishMode?: string;
 }
 
 export async function loadResolvedApprovals(companyId: string, limit = 20): Promise<ResolvedApproval[]> {
@@ -410,9 +416,14 @@ export async function loadResolvedApprovals(companyId: string, limit = 20): Prom
         id: r.id,
         role: r.agentRole,
         title: r.title,
+        body: r.body,
         status: r.status as "approved" | "rejected",
         note: r.decisionNote,
         decidedAt: r.decidedAt as Date,
+        publishStatus: r.publishStatus,
+        publishUrl: typeof r.publishRef?.privateUrl === "string" ? (r.publishRef.privateUrl as string) : undefined,
+        publishError: r.publishError,
+        publishMode: typeof r.publishRef?.mode === "string" ? (r.publishRef.mode as string) : undefined,
       }));
   } catch {
     return [];
