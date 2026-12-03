@@ -3,6 +3,7 @@ import { auth } from "@clerk/nextjs/server";
 import { createCompany, createAgent, createTask } from "@/lib/db";
 import { buildSystemPrompt } from "@/lib/prompts";
 import { agentRoles } from "@/app/data";
+import { findStandardAgent } from "@/lib/standard-agents";
 import { getTaskTemplatesForRole } from "@/lib/task-templates";
 import type { Analysis } from "@/lib/types";
 import { sanitizeInput } from "@/lib/validation";
@@ -43,7 +44,12 @@ export async function POST(request: NextRequest) {
     // Create agents for each selected role
     const agents: { id: string; role: string; status: string; skills_json: string | null; connectors_json: string | null }[] = [];
     for (const role of selectedRoles) {
-      const roleData = agentRoles.find((r) => r.title === role);
+      // Standard D2C agents carry their own skills (what they own) and
+      // connectors; the legacy role library is the fallback for custom roles.
+      const spec = findStandardAgent(role);
+      const roleData = spec
+        ? { skills: spec.owns, connectors: spec.connectors }
+        : agentRoles.find((r) => r.title === role);
 
       // Build a preliminary roster (will be updated as agents are created)
       const roster = agents.map((a) => ({ role: a.role, id: a.id }));

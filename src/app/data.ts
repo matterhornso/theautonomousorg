@@ -1,3 +1,5 @@
+import { STANDARD_AGENTS, type StandardRoleSlug } from "@/lib/standard-agents";
+
 export const agentRoles = [
   {
     title: "Sales",
@@ -165,3 +167,52 @@ export const agentRoles = [
     starters: ["What's our company status?", "Give me a debrief on yesterday", "What should we focus on this week?", "Prepare a board update"],
   },
 ];
+
+// ─── The six standard D2C agents, as the homepage shows them ──────────────
+// One source of truth: the specs in src/lib/standard-agents.ts. This file
+// only adds the display layer (connector labels, example asks).
+
+const CONNECTOR_LABELS: Record<string, string> = {
+  typefully: "Typefully",
+  brevo: "Brevo",
+  shopify: "Shopify",
+  whatsapp: "WhatsApp",
+  hubspot: "HubSpot",
+  tally: "Tally",
+  stripe: "Stripe",
+  telegram: "Telegram",
+};
+
+const STARTERS: Record<StandardRoleSlug, string[]> = {
+  ceo: ["What happened yesterday?", "What needs me today?", "Write the weekly summary"],
+  marketing: ["Draft this week's posts", "Write the pre-order email", "Plan December's content calendar"],
+  sales: ["Which venues should I follow up with?", "Draft the distributor proposal", "What is in the pipeline?"],
+  finance: ["Prepare the weekly cash review", "Reconcile last week's orders and refunds", "Show the margin by format"],
+  supply: ["Where is the batch?", "What do we need to order?", "Check the label compliance list"],
+  ops: ["Is checkout healthy?", "What is blocking the next release?", "Update the legal tracker"],
+};
+
+export interface D2cAgentDisplay {
+  slug: StandardRoleSlug;
+  title: string;
+  mandate: string;
+  owns: string[];
+  produces: string[];
+  connectors: string[];
+  neverWithoutApproval: string;
+  starters: string[];
+}
+
+export const d2cAgents: D2cAgentDisplay[] = STANDARD_AGENTS.map((spec) => ({
+  slug: spec.slug,
+  title: spec.role,
+  mandate: spec.mandate,
+  owns: spec.owns,
+  produces: spec.produces,
+  connectors: spec.connectors.map((c) => CONNECTOR_LABELS[c] ?? c),
+  // The role-specific guardrail (after the three shared ones) that names the
+  // approval boundary; falls back to the shared "nothing external" rule.
+  neverWithoutApproval:
+    spec.guardrails.slice(3).find((g) => /approv|never/i.test(g)) ?? spec.guardrails[0]!,
+  starters: STARTERS[spec.slug],
+}));

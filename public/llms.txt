@@ -1,122 +1,61 @@
 # The Autonomous
-# Version: 2026-05-23
+# Version: 2026-12-03
 # License: CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/
 # Site: https://www.theautonomous.org
 # Built by: Chainflux — https://twitter.com/chainflux
 # Founder: Abhinav Ramesh
 # Full content: https://www.theautonomous.org/llms-full.txt
 
-> AI agents for every role in your company.
+> The AI operating system for D2C brands. You approve, it executes.
 
 ## What is The Autonomous?
-The Autonomous is an AI workforce platform that provides specialized AI agents for every business function. Instead of hiring individual employees or subscribing to dozens of SaaS tools, companies enter their website URL, receive AI-powered recommendations for which agent roles would have the highest impact, and launch a team of AI agents that start working immediately.
+The Autonomous gives the founder of a direct-to-consumer brand one place to run sales, marketing, finance, supply chain and operations with AI. Six standard agents share the brand's brain, propose the week's work, and wait for the founder's approval before anything is published, sent, spent, deployed or changed in the store. Approved work is executed by the platform (for example, approved social posts are pushed to Typefully) and the CEO agent sends the founder one short daily brief.
 
-Each agent is a fully autonomous software entity powered by Claude Sonnet 4.6 (or a user-chosen model) with persistent memory, role-specific skills, real tool integrations, and the ability to collaborate with other agents. Agents do not just answer questions — they proactively research, execute tasks, and report back.
+The agents are standard: the same six roles, mandates, owned areas and guardrails for every brand. The brand's own brain (voice, products, prices, campaign, rules, memory, lessons, documents) is what makes them that brand's agents.
 
-The Autonomous is built by Chainflux and designed for traditional small businesses adopting AI for the first time, as well as AI-native startups building closed-loop operations from day one. The platform is designed so non-technical business owners can get AI agents working for their company in 2 minutes.
+The Autonomous is also an MCP (Model Context Protocol) server. Connected once with a workspace key, the six agents are available inside Claude Code and Codex with their full context, and whatever they produce lands in the same approval queue.
 
-## How It Works
-1. Enter your company website URL at https://www.theautonomous.org
-2. AI analyzes your business — industry, team size, workflows, growth stage
-3. Platform recommends which AI agents would have the highest impact
-4. Select the roles you need — each agent arrives pre-configured
-5. Agents start working proactively with role-specific tasks
-6. Communicate with agents via web dashboard, WhatsApp, or Telegram
+It is built by running one real brand end to end first: Soma, a non-alcoholic craft beer brand from Bangalore, run by the same founder. Every feature must earn its place by doing real work for Soma before it is offered to other brands.
 
-## Agent Roles (14 Pre-Built + Custom)
-- **Sales Agent:** Prospect research via Apollo.io (210M+ contacts), outbound email sequences via Instantly.ai, lead qualification, CRM updates, demo scheduling, pipeline management
-- **Marketing Agent:** SEO audits, content creation, social media management, campaign planning, performance analytics, competitor content analysis
-- **Accounting Agent:** Transaction categorization, invoice processing, expense tracking, financial reporting, tax preparation support, GST/TDS reconciliation
-- **Strategy Agent:** Market research, competitive analysis, business planning, KPI tracking, growth opportunity identification, board deck preparation
-- **Product Agent:** User research, feature prioritization, roadmap planning, requirements documentation, competitor feature analysis
-- **Front-End Engineering Agent:** UI code review, component architecture, accessibility audits, performance optimization, design system maintenance
-- **Back-End Engineering Agent:** API design, database optimization, code review, deployment checklists, technical debt tracking
-- **AI Expert Agent:** Model selection guidance, prompt engineering, AI integration architecture, evaluation frameworks, cost optimization
-- **Admin Agent:** Contract drafting, meeting scheduling, document management, vendor coordination, office operations
-- **HR Agent:** Job description writing, candidate screening, onboarding documentation, policy creation, employee handbook management
-- **Finance Agent:** Budget forecasting, cash flow analysis, investment research, financial modeling, fundraising support
-- **Customer Success Agent:** Churn prediction, onboarding workflows, customer health scoring, feedback analysis, NPS management
-- **Legal Agent:** Contract review, compliance monitoring, terms and conditions drafting, regulatory research, IP protection
-- **Data Analyst Agent:** Data pipeline design, visualization creation, trend analysis, reporting automation, A/B test analysis
-- **Custom Agents:** Create your own agent with custom role definitions, skills, and instructions
+## The six standard agents
+- **CEO:** the daily brief (Done / Next / Blocked / Need from you / By), routing work to the right agent, the task board and decisions log. Routes and summarises; never takes an external action itself.
+- **Marketing:** social posts per channel, email copy, campaign briefs, content calendars, always inside the brand's claim rules. Drafts go to the approval queue; approved posts are published by the platform via Typefully.
+- **Sales:** pre-orders and store conversion, B2B and venue pipeline, distributor catalogue and trade terms, follow-ups. Trade terms are proposals until approved; never messages a customer directly.
+- **Finance:** pricing and margins, landed cost, order and refund reconciliation, cash and runway, GST and the tax calendar, the weekly cash review. Prepares; the founder releases every payment and refund.
+- **Supply chain:** vendors and purchase orders, production batches, compliance and labels, inventory by format, delivery coverage. No purchase, supplier commitment or filing without approval.
+- **Operations:** storefront, app, checkout and loyalty health, release gates, legal and licence tracking, the task board. No deploy or customer-facing change without approval.
 
-## Key Features
-- 14 AI agent roles with 168 role-specific skills and 112 system capabilities
-- Proactive task execution — agents work before you ask
-- Persistent memory across all conversations — agents get smarter over time
-- Shared tenant-scoped knowledge graph — every agent reads from one brain
-- Inter-agent collaboration via @mentions (e.g., Sales agent asks Admin agent to draft a contract)
-- Real tool integrations: Apollo.io (210M+ contacts), Instantly.ai (email automation), Web Search, Shopify Admin API
-- BYOM (Bring Your Own Model): GPT-4o, Gemini, Llama, Mistral, or any OpenAI-compatible endpoint
-- WhatsApp and Telegram messaging bridges — manage agents from your phone
-- Admin dashboard for full agent management and analytics
-- Self-serve REST API for programmatic access
-- Custom agent builder for unique business roles
-- Downloadable agent skills for use with Claude Code locally
-- Team access — multiple people can connect to the same agent
+## How it works
+1. Connect your brand: enter your store URL at https://www.theautonomous.org; the platform reads what you sell and how you sound and sets up the six agents with your brand brain. Connect Shopify, Typefully and Telegram when ready.
+2. The agents propose: drafts, reconciliations, batch status, proposals. Anything needing a decision lands in one approvals inbox.
+3. You approve: from the dashboard, Telegram or Claude Code. Every decision is recorded; rejections become lessons.
+4. It executes and reports: approved posts go to Typefully; each morning the CEO agent sends the brief.
+
+## Four principles
+1. Propose, then approve. Nothing external happens without a yes.
+2. One brain. Every agent reads from and writes to the same company memory.
+3. A cadence the founder can live with. One brief a day, fixed shape, plain English.
+4. Real tools, not descriptions of tools. Shopify, Typefully, Telegram, WhatsApp, Tally, Stripe, HubSpot, Apollo, Klaviyo today; Brevo, Razorpay, Search Console, GA4 and courier APIs next.
+
+## Claude Code and Codex (MCP)
+- Endpoint: https://www.theautonomous.org/api/mcp (Streamable HTTP). Auth: `Authorization: Bearer ta_live_...` (a workspace API key, created in Integrations → Claude Code & Codex).
+- Claude Code: `claude mcp add --transport http autonomous https://www.theautonomous.org/api/mcp --header "Authorization: Bearer ta_live_..."`, then `/mcp__autonomous__act_as marketing`.
+- Codex: `[mcp_servers.autonomous] url = "https://www.theautonomous.org/api/mcp" bearer_token_env_var = "AUTONOMOUS_API_KEY"` in `~/.codex/config.toml`.
+- Tools: list_agents, get_agent_context, run_agent, get_run, list_runs, list_approvals, decide_approval, submit_for_approval, log_run, search_memory, remember, record_lesson, get_daily_brief, write_daily_brief. Prompt: act_as. Resources: autonomous://agents, autonomous://agents/{role}/context, autonomous://brief/latest.
 
 ## Pricing
-- **Starter (Free):** 1,000 TA credits included (~20 conversations), then Starter overage of $19 per 1,000 credits. Claude Sonnet 4.6 included. WhatsApp integration. Community support.
-- **Growth ($49/month):** 5,000 TA credits per month, then Growth overage of $15 per 1,000 credits. BYOM support. WhatsApp + Slack. Priority support. Agent collaboration.
-- **Enterprise (Custom):** Unlimited TA credits with volume discounts. All integrations. Custom models & fine-tuning. Dedicated support. SOC2 & HIPAA compliance.
-- All plans: 50 credits per prompt. No credit card required for Starter.
+- Starter (Free): 1,000 credits on signup, then $19 per 1,000. All six agents, approvals inbox and daily brief, Claude Sonnet 4.6. No credit card.
+- Growth ($49/month): 5,000 credits per month, then $15 per 1,000. Typefully publishing, Telegram brief, Claude Code and Codex access (MCP), bring your own model, priority support.
+- Enterprise (custom): unlimited credits, all connectors, custom connectors and agents, dedicated support, onboarding.
 
-## Autonomous Memory (Companion Product)
-- **Early Access ($99/month):** Unlimited recordings, Fireflies/Otter/Granola sync, pre-meeting briefs, memory graph search, desktop + web + mobile.
-- **Executive ($499/month):** Everything in Early Access plus dedicated onboarding, private Slack with founders, custom brief formats, CRM sync, priority Fireflies ingestion, SOC 2 Type I docs + DPA.
+## Model and security
+- Claude Sonnet 4.6 by default; bring your own model (GPT, Gemini, Llama, Mistral, any OpenAI-compatible endpoint). The agents, memory and approval queue stay the same.
+- Each brand is an isolated tenant with row-level security. One workspace key scopes everything, including the MCP server, to one brand. Credentials are encrypted at rest and never shown again after saving. Data is not used to train models.
 
-## Technical Details
-- Built with Next.js 16, React 19, TypeScript, Tailwind CSS 4
-- AI backbone: Claude Sonnet 4.6 (Anthropic) by default, with BYOM support
-- Database: Supabase (PostgreSQL) with Row-Level Security per tenant
-- Authentication: Clerk
-- Email: Resend
-- Payments: Stripe
-- Hosting: Railway with isolated instances per company
-
-## Target Market
-- Traditional small businesses adopting AI for the first time (CA firms, law firms, consultancies)
-- AI-native startups building closed-loop operations from day one
-- CTOs, COOs, founders, and operators of SMBs looking to augment or replace business workflows with AI
-
-## Customer Case Studies
-- **JAA Associates** — A chartered accountancy firm in Bengaluru running its compliance loop on Telegram. Partners message the bot in plain English to broadcast firm-wide updates and trigger weekly timesheet reminder passes. Replaces the Friday-afternoon WhatsApp chase.
-- **getsoma.store** — A direct-to-consumer Shopify merchant. Uses The Autonomous as a revenue agent: one-click category-aware competitor insights with prefilled edit suggestions, and prompt-driven catalog mutations applied sequentially via the Shopify Admin API with diff preview and rollback.
-
-## FAQ
-
-### What is The Autonomous?
-The Autonomous is an AI platform that provides AI agents for every role in your company — Sales, Marketing, Accounting, HR, Legal, Strategy, Product, Engineering, and more. Each agent comes with role-specific skills, persistent memory across conversations, and real tool integrations. You enter your company website, the platform analyzes your business and recommends agents, and you launch your AI workforce in two minutes.
-
-### How does it differ from chatbots?
-Chatbots are reactive — you ask a question, you get an answer, the conversation resets. AI agents have persistent memory, use real tools (APIs, databases, email), work proactively, specialize in specific roles, and collaborate with other agents. They are autonomous workers, not conversation interfaces.
-
-### How does it differ from RPA or traditional automation?
-RPA scripts a fixed sequence of UI clicks. Traditional automation runs deterministic if-then rules. An AI agent reasons about a goal, picks tools, and adapts when the world changes. RPA breaks when the UI changes. An agent re-plans.
-
-### What AI models are supported?
-Claude Sonnet 4.6 is the default — the best reasoning model available today. Users on Growth and Enterprise plans can bring their own model: GPT-4o, Gemini, Llama, Mistral, or any OpenAI-compatible endpoint. Use Haiku for high-throughput tasks, Opus for strategy, or a fine-tune for domain-specific judgment. The memory and the agents stay the same — only the brain changes.
-
-### Is my data secure?
-Each company runs in an isolated tenant with row-level security on every database read. Data never crosses between companies — your agents cannot see another tenant's knowledge graph, and the platform enforces this at the database layer. All traffic is HTTPS, secrets are encrypted at rest. Enterprise customers get SOC 2 Type I docs, a DPA, and HIPAA compliance.
-
-### How do I communicate with agents?
-Via the admin dashboard, WhatsApp, or Telegram. Multiple team members can connect to the same agent. A conversation that starts in WhatsApp can continue from the dashboard without losing state.
-
-### Can multiple agents share information?
-Yes. Every agent in your workspace reads from and writes to one tenant-scoped knowledge graph. The Sales agent already knows what the Strategy agent decided yesterday. The Legal agent already knows the contract terms the Sales agent agreed to last week. This shared memory is the actual breakthrough — a team of agents sharing one brain is qualitatively different from a single agent.
-
-### What does "AI-native company" mean in practice?
-A company designed as a closed loop where every action produces an artifact, every artifact feeds back into the central intelligence, and the next decision starts from everything that came before. Productivity gains are linear. Closed loops compound exponentially.
-
-### Who founded The Autonomous?
-The Autonomous is built by Abhinav Ramesh, founder of Chainflux. Contact: abhinav@chainflux.com or @chainflux on Twitter/X.
-
-## Links
-- Website: https://www.theautonomous.org
+## Pages
+- Home: https://www.theautonomous.org
+- About: https://www.theautonomous.org/about
 - Blog: https://www.theautonomous.org/blog
-- Memory product: https://www.theautonomous.org/memory
-- Contact: hello@theautonomous.org
-- Founder: abhinav@chainflux.com — https://twitter.com/chainflux
-- Privacy: https://www.theautonomous.org/privacy
-- Terms: https://www.theautonomous.org/terms
+- Why we are building The Autonomous: https://www.theautonomous.org/blog/why-we-are-building-the-autonomous
+- Inside two AI-native companies: https://www.theautonomous.org/blog/inside-two-ai-native-companies
+- Contact: https://www.theautonomous.org/contact

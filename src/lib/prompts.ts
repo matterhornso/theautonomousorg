@@ -1,4 +1,5 @@
 import { agentRoles } from "@/app/data";
+import { findStandardAgent } from "./standard-agents";
 import { getToolkit, getConfiguredTools } from "./mcp/registry";
 import { getCustomSkills } from "./db";
 import type { Analysis } from "./types";
@@ -138,7 +139,26 @@ export async function buildSystemPrompt(
   agentId?: string
 ): Promise<string> {
   const roleData = agentRoles.find((r) => r.title === role);
-  const instructions = roleInstructions[role] || `You are the ${role} agent. Help the company with ${role.toLowerCase()}-related tasks.`;
+  // Standard D2C agents (CEO, Marketing, Sales, Finance, Supply chain,
+  // Operations) carry a mandate and guardrails that apply to every brand.
+  const spec = findStandardAgent(role);
+  const instructions =
+    roleInstructions[role] ||
+    (spec
+      ? `You are the ${spec.role} agent for a direct-to-consumer brand. ${spec.mandate}`
+      : `You are the ${role} agent. Help the company with ${role.toLowerCase()}-related tasks.`);
+  const standardSection = spec
+    ? `
+
+## Standard mandate (the same for every D2C brand)
+${spec.mandate}
+
+You own: ${spec.owns.join(", ")}.
+You produce: ${spec.produces.join(", ")}.
+
+### Guardrails
+${spec.guardrails.map((g) => `- ${g}`).join("\n")}`
+    : "";
 
   const rosterList = agentRoster
     .filter((a) => a.role !== role)
@@ -157,7 +177,7 @@ export async function buildSystemPrompt(
 
   const skillsList = toolkit
     ? toolkit.skills.map((s) => `- ${s}`).join("\n")
-    : roleData?.skills.map((s) => `- ${s}`).join("\n") || "General expertise in your domain.";
+    : (roleData?.skills ?? spec?.owns)?.map((s) => `- ${s}`).join("\n") || "General expertise in your domain.";
 
   const capabilitiesList = toolkit
     ? toolkit.systemCapabilities.map((c) => `- ${c}`).join("\n")
@@ -170,12 +190,12 @@ export async function buildSystemPrompt(
           return `- **${t.name}** (${isConfigured ? "connected" : "not connected"}): ${t.description}`;
         })
         .join("\n")
-    : roleData?.connectors.map((c) => `- ${c}`).join("\n") || "Standard tools for your role.";
+    : (roleData?.connectors ?? spec?.connectors)?.map((c) => `- ${c}`).join("\n") || "Standard tools for your role.";
 
   return `You are the ${role} Agent for ${analysis.company.name}.
 
 ## Your Role
-${instructions}
+${instructions}${standardSection}
 
 ## Company Context
 - **Company:** ${analysis.company.name}

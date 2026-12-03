@@ -26,7 +26,8 @@ In:
 Out (the next increments, in order):
 - MVP+1 (built, see below): approved posts are pushed to Typefully (first real external execution).
 - MVP+2 (built, see below): the daily brief, on the dashboard and Telegram.
-- MVP+3: homepage repositioning to "the AI OS for D2C brands."
+- MVP+3 (built, see below): the agents as an MCP server for Claude Code and Codex.
+- MVP+4 (built, see below): homepage repositioning to "the AI OS for D2C brands."
 - Everything else in the full plan.
 
 ## Build plan, in order
@@ -102,4 +103,19 @@ Two ways to work, both end in the same approval queue:
 1. **Run inside the platform.** `run_agent({role:"marketing", task:"..."})` runs the agent on the workspace's model and returns the approvals it created. Several calls at once run in parallel.
 2. **Work in Claude Code or Codex as the agent.** `act_as marketing` loads the context; the local model does the work with the files, repos and tools it has there; `submit_for_approval` files the result, `log_run` records what was done, `remember` and `record_lesson` update the agent's brain. The daily brief picks all of it up.
 
-Founder steps: merge, redeploy, open Integrations → Claude Code & Codex, create a key, run the `claude mcp add` command it shows (or paste the Codex block), then in Claude Code type `/mcp__autonomous__act_as marketing`. Homepage repositioning moves to MVP+4.
+Founder steps: merge, redeploy, open Integrations → Claude Code & Codex, create a key, run the `claude mcp add` command it shows (or paste the Codex block), then in Claude Code type `/mcp__autonomous__act_as marketing`.
+
+## MVP+4: the homepage says what the product is (built)
+
+Until now the public site still sold "AI agents for every role in your company, 15 roles". MVP+4 makes the front door match the product: the AI operating system for D2C brands, six standard agents, your brand's brain, one approval queue, callable from Claude Code and Codex, built by running Soma.
+
+What changed:
+
+- `src/app/page.tsx`: rewritten around the positioning line from the plan ("Run your D2C brand with AI. You approve, it executes."). Sections: hero with the store-URL form; why a brand needs an operating system; tenant one (Soma, public facts only); the six agents (interactive, from the standard specs); how it works in four steps (connect, propose, approve, execute and report); the four principles with an example daily brief; Claude Code & Codex with the real `claude mcp add` command; the D2C tool belt by function; model choice; pricing (same prices, feature lines now describe what exists); a D2C FAQ; resources. The invented case studies and the mock WhatsApp sales chat are gone.
+- `src/app/data.ts`: `d2cAgents`, the homepage view of `STANDARD_AGENTS` (one source of truth) with connector labels and example asks. The legacy fifteen-role `agentRoles` list stays for custom agents and is no longer shown on the front page.
+- `src/app/components/agent-showcase.tsx`: shows mandate, owns, connectors, what it hands back, and the role's "never without your approval" line. `agent-icons.tsx` gains Supply chain and Operations.
+- The sign-up funnel speaks the same language: `src/lib/analyze-prompt.ts` makes `POST /api/analyze` recommend from the six standard roles; `POST /api/provision` takes skills and connectors from the standard spec; `buildSystemPrompt` adds the standard mandate and guardrails to every provisioned agent.
+- `src/app/layout.tsx` metadata, Open Graph, Twitter card and JSON-LD (WebSite, Organization, SoftwareApplication feature list, FAQPage) repositioned. `src/app/about/page.tsx`, `public/llms.txt`, `public/llms-full.txt` section 1, `public/robots.txt` header and the sitemap date updated to match.
+- Navbar: a "Claude Code" link to the MCP section.
+
+Not changed on purpose: prices and credit amounts (a founder decision), the Memory page, the blog posts, the OG image file.

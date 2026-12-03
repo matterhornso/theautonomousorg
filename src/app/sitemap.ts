@@ -9,7 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // ── Core marketing pages ────────────────────────────────────────────────
     {
       url: BASE,
-      lastModified: new Date("2026-05-13"), // last structural content change
+      lastModified: new Date("2026-12-03"), // repositioned: the AI OS for D2C brands
       priority: 1.0,
     },
     {

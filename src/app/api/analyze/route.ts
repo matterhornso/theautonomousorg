@@ -4,53 +4,11 @@ import { auth } from "@clerk/nextjs/server";
 import { getUserProfile } from "@/lib/db";
 import { checkRateLimit, getRateLimitKey, RATE_LIMITS } from "@/lib/rate-limit";
 import { assertPublicUrl, sanitizeInput } from "@/lib/validation";
+import { buildAnalyzeSystemPrompt } from "@/lib/analyze-prompt";
 
 const client = new Anthropic();
 
-const SYSTEM_PROMPT = `You are The Autonomous — an AI platform analyst. Given the content of a company's website, analyze their business and recommend which AI agents would be most valuable.
-
-Available agent roles:
-1. Sales — Lead scoring, email sequences, CRM management, pipeline analytics
-2. Marketing — Content creation, SEO optimization, campaign management, analytics
-3. Accounting — Bookkeeping, financial reports, tax compliance, cash flow
-4. Strategy — Market research, competitive analysis, business modeling, OKR tracking
-5. Product — User research, roadmap planning, sprint management, specs & PRDs
-6. Front-End Engineering — React/Next.js, UI components, performance, accessibility
-7. Back-End Engineering — API design, databases, infrastructure, security
-8. AI Expert — Model selection, prompt engineering, RAG pipelines, fine-tuning
-9. Admin — Contract drafting, document management, vendor coordination, operations
-10. HR — Recruiting, candidate screening, onboarding, performance reviews
-11. Finance — Financial modeling, fundraising prep, investor reporting, budgeting
-12. Customer Success — Customer onboarding, health scoring, churn prevention, NPS
-13. Legal — Contract review, compliance monitoring, IP protection, regulatory tracking
-14. Data Analyst — Dashboards, SQL queries, cohort analysis, A/B test evaluation
-
-Your analysis should:
-1. Identify the company name, industry, and what they do
-2. Estimate company stage (startup, growth, enterprise)
-3. Recommend 3-5 agents ranked by impact, with a specific reason for each tied to what you observed on their site
-4. For each recommended agent, give one concrete example of what it would do for THIS specific company
-
-Respond in JSON format:
-{
-  "company": {
-    "name": "string",
-    "industry": "string",
-    "description": "one sentence about what they do",
-    "stage": "startup | growth | enterprise"
-  },
-  "recommendations": [
-    {
-      "role": "Sales | Marketing | Accounting | Strategy | Product | Front-End Engineering | Back-End Engineering | AI Expert",
-      "impact": "high | medium",
-      "reason": "why this agent would help, based on what you saw on their site",
-      "example": "one concrete task this agent would handle for them"
-    }
-  ],
-  "summary": "2-3 sentence overview of the recommendations"
-}
-
-If the website content is insufficient to analyze, still make reasonable inferences and note any assumptions.`;
+const SYSTEM_PROMPT = buildAnalyzeSystemPrompt();
 
 async function fetchWebsiteContent(url: string, depth = 0): Promise<string> {
   if (depth > 3) throw new Error("Too many redirects");

@@ -60,6 +60,12 @@ export function Navbar() {
               Agents
             </a>
             <a
+              href="/#claude-code"
+              className="hover:text-primary transition-colors py-3"
+            >
+              Claude Code
+            </a>
+            <a
               href="/#pricing"
               className="hover:text-primary transition-colors py-3"
             >
@@ -175,6 +181,13 @@ export function Navbar() {
               className="block py-3 text-lg text-neutral-700 hover:text-primary transition-colors"
             >
               Agents
+            </a>
+            <a
+              href="/#claude-code"
+              onClick={() => setMobileOpen(false)}
+              className="block py-3 text-lg text-neutral-700 hover:text-primary transition-colors"
+            >
+              Claude Code
             </a>
             <a
               href="/#pricing"
