@@ -35,36 +35,36 @@ const CANONICAL_HOST = "https://www.theautonomous.org";
 
 export const metadata: Metadata = {
   title: {
-    default: "The Autonomous — AI Agents for Every Business Role",
-    template: "%s | The Autonomous — AI Agents for Every Business Role",
+    default: "The Autonomous — The AI operating system for D2C brands",
+    template: "%s | The Autonomous",
   },
   description:
-    "Run your company with AI agents. Sales, Marketing, Accounting, HR, Legal, Strategy, Engineering, and more. Enter your website, get personalized agent recommendations, and start automating your business in 2 minutes.",
+    "Run your D2C brand with AI. One place for sales, marketing, finance, supply chain and operations: six standard agents loaded with your brand's brain propose the work, you approve it from one inbox, the platform executes. Works inside Claude Code and Codex.",
   keywords: [
-    "AI agents for business",
-    "AI workforce automation",
-    "AI sales agent",
-    "AI marketing agent",
-    "AI accounting agent",
-    "AI HR agent",
-    "autonomous company",
-    "business automation AI",
-    "AI employee",
-    "AI business tools",
-    "AI agent platform",
-    "automate business with AI",
-    "AI for small business",
-    "Claude AI agents",
-    "AI virtual employees",
+    "AI for D2C brands",
+    "AI operating system for consumer brands",
+    "AI agents for Shopify brands",
+    "run a D2C brand with AI",
+    "AI marketing agent for ecommerce",
+    "AI finance agent reconciliation Shopify",
+    "AI supply chain agent",
+    "approval workflow AI agents",
+    "MCP server for business agents",
+    "Claude Code MCP agents",
+    "Codex MCP server",
+    "AI daily brief founder",
+    "direct to consumer AI automation",
+    "AI agents for small brands India",
+    "Typefully Shopify Telegram AI agents",
   ],
   metadataBase: new URL(CANONICAL_HOST),
   alternates: {
     canonical: CANONICAL_HOST,
   },
   openGraph: {
-    title: "The Autonomous — AI Agents for Every Business Role",
+    title: "The Autonomous — The AI operating system for D2C brands",
     description:
-      "Enter your company website. Get AI agent recommendations. Launch agents for Sales, Marketing, HR, Accounting, Strategy, and more. Each agent has role-specific skills, persistent memory, and real tool integrations.",
+      "Six standard agents (CEO, Marketing, Sales, Finance, Supply chain, Operations) share your brand's brain, propose the week's work and wait for your yes. Nothing is published, sent or spent without approval. Callable from Claude Code and Codex.",
     url: CANONICAL_HOST,
     siteName: "The Autonomous",
     images: [
@@ -73,14 +73,14 @@ export const metadata: Metadata = {
         url: `${CANONICAL_HOST}/og-image.png`,
         width: 1200,
         height: 630,
-        alt: "The Autonomous — AI Agents for Every Business Role",
+        alt: "The Autonomous — The AI operating system for D2C brands",
         type: "image/png",
       },
       {
         url: `${CANONICAL_HOST}/og-image.svg`,
         width: 1200,
         height: 630,
-        alt: "The Autonomous — AI Agents for Every Business Role",
+        alt: "The Autonomous — The AI operating system for D2C brands",
         type: "image/svg+xml",
       },
     ],
@@ -89,9 +89,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "The Autonomous — AI Agents for Every Business Role",
+    title: "The Autonomous — The AI operating system for D2C brands",
     description:
-      "Run your company with AI agents. 15 roles, 168 skills, real tool integrations. Enter your website and launch your AI workforce in 2 minutes.",
+      "Run your D2C brand with AI. Six standard agents, your brand's brain, one approval queue. You approve, it executes. Works inside Claude Code and Codex.",
     images: [`${CANONICAL_HOST}/og-image.png`],
     creator: "@chainflux",
     site: "@chainflux",
@@ -129,7 +129,7 @@ const jsonLd = {
       name: "The Autonomous",
       url: CANONICAL_HOST,
       description:
-        "AI agents for every role in your company. Sales, Marketing, Accounting, HR, Legal, Strategy, Engineering, and more.",
+        "The AI operating system for direct-to-consumer brands. Six standard agents (CEO, Marketing, Sales, Finance, Supply chain, Operations) share the brand's brain, propose the work and wait for the founder's approval before anything is published, sent or spent.",
       publisher: { "@id": `${CANONICAL_HOST}/#organization` },
       inLanguage: "en-US",
       potentialAction: {
@@ -156,7 +156,7 @@ const jsonLd = {
       },
       foundingDate: "2026",
       description:
-        "The Autonomous Org builds AI-powered business automation tools. Creator of The Autonomous — AI agents for every role in your company.",
+        "The Autonomous Org builds The Autonomous, the AI operating system for D2C brands. It is built by running one real brand (Soma, non-alcoholic craft beer, Bangalore) end to end, then offered to similar consumer brands.",
       founder: { "@id": `${CANONICAL_HOST}/#founder` },
       sameAs: [
         "https://twitter.com/chainflux",
@@ -189,9 +189,9 @@ const jsonLd = {
       name: "The Autonomous",
       url: CANONICAL_HOST,
       applicationCategory: "BusinessApplication",
-      operatingSystem: "Web, iOS, Android",
+      operatingSystem: "Web",
       description:
-        "AI-powered platform that provides AI agents for every business role. Enter your company website, get personalized AI agent recommendations, and launch your autonomous workforce. Each agent comes with role-specific skills, persistent memory, and integrations with tools like Apollo.io, Instantly.ai, and more.",
+        "The AI operating system for D2C brands. Enter your store URL and six standard agents are set up with your brand's brain: CEO, Marketing, Sales, Finance, Supply chain and Operations. Agents draft, reconcile, track and prepare; every item that needs a decision lands in one approvals inbox; approved work is executed (for example social posts to Typefully) and the CEO agent sends a daily brief to Telegram. The platform is also an MCP server, so the same agents work inside Claude Code and Codex.",
       offers: [
         {
           "@type": "Offer",
@@ -216,16 +216,17 @@ const jsonLd = {
         },
       ],
       featureList: [
-        "14 AI agent roles (Sales, Marketing, Accounting, HR, Legal, Strategy, Product, Engineering, AI Expert, Admin, Finance, Customer Success, Data Analyst)",
-        "168 role-specific skills across all agents",
-        "Proactive task execution — agents work before you ask",
-        "Persistent memory across conversations",
-        "Inter-agent collaboration via @mentions",
-        "Real tool integrations (Apollo.io, Instantly.ai, Web Search)",
-        "Custom agent builder for unique business roles",
-        "WhatsApp and Telegram messaging bridges",
-        "Analytics dashboard with per-agent performance metrics",
-        "Self-serve REST API for programmatic access",
+        "Six standard D2C agents: CEO, Marketing, Sales, Finance, Supply chain, Operations",
+        "Propose-then-approve: nothing is published, sent, spent or deployed without the founder's approval",
+        "One approvals inbox with publish status and retry",
+        "Approved social posts pushed to Typefully (X, Instagram, LinkedIn)",
+        "Daily brief from the CEO agent in the shape Done / Next / Blocked / Need from you / By, on the dashboard and Telegram",
+        "Shared brand brain: system prompt, memory, lessons, documents, recent activity",
+        "Closed-loop learning: every decision is recorded as a lesson the agent reads next time",
+        "MCP server: the agents are callable from Claude Code and Codex with full context",
+        "Connectors: Shopify, Typefully, Telegram, WhatsApp, Tally, Stripe, HubSpot, Apollo, Klaviyo",
+        "Bring your own model (Claude Sonnet 4.6 by default)",
+        "Per-tenant isolation with row-level security; credentials encrypted at rest",
         "Credits-based pricing (1,000 free credits on signup)",
       ],
       creator: { "@id": `${CANONICAL_HOST}/#organization` },
@@ -240,23 +241,47 @@ const jsonLd = {
           name: "What is The Autonomous?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "The Autonomous is an AI platform that provides AI agents for every role in your company — Sales, Marketing, Accounting, HR, Legal, Strategy, Product, Engineering, and more. Each agent comes with role-specific skills, persistent memory across conversations, and real tool integrations like Apollo.io for prospect search and Instantly.ai for email automation. You enter your company website, the platform analyzes your business and recommends which agents would have the highest impact, and you launch your AI workforce in two minutes. Agents work proactively — researching prospects, auditing SEO, analyzing competitors — before you even ask.",
+            text: "The Autonomous is the AI operating system for direct-to-consumer brands. It gives a founder one place to run sales, marketing, finance, supply chain and operations with six standard AI agents that share the brand's brain. The agents propose the work (draft posts, reconcile orders and refunds, report the production batch, prepare proposals); the founder approves each item from one inbox; the platform executes the approved work and sends a short daily brief. It is built by running one real brand, Soma, end to end.",
           },
         },
         {
           "@type": "Question",
-          name: "How does The Autonomous work?",
+          name: "Who is The Autonomous for?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Enter your company website and the platform analyzes your business to recommend which agents would have the highest impact. Select the agents you want, and they are instantly provisioned with your company context, role-specific skills, and tool integrations. Agents start working proactively — researching prospects, auditing SEO, analyzing competitors — before you even ask. You communicate with them via WhatsApp, Telegram, or the web dashboard. Every agent reads and writes to a shared tenant-scoped memory, so your Sales agent already knows what your Strategy agent decided yesterday.",
+            text: "Founders of consumer brands who sell a physical product directly to customers and are doing five jobs at once: writing the posts, chasing the batch, reconciling refunds, answering venues on WhatsApp and keeping the store healthy. It is designed so the founder decides and the agents do the operating work.",
           },
         },
         {
           "@type": "Question",
-          name: "What AI agent roles are available?",
+          name: "What are the six standard agents?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "The Autonomous offers 15 pre-built agent roles: Sales, Marketing, Accounting, Strategy, Product, Front-End Engineering, Back-End Engineering, AI Expert, Admin, HR, Finance, Customer Success, Legal, Data Analyst, and a CEO orchestrator. Each role ships with role-specific skills — the Sales agent knows how to write outbound sequences and qualify leads, the Marketing agent knows how to structure SEO audits, the Accounting agent knows how to categorize transactions and prepare for filings. You can also create custom agents with your own role definitions, skills, and instructions for unique business functions.",
+            text: "CEO (the daily brief, routing, the task board and decisions log), Marketing (social posts, email copy, campaigns, brand voice), Sales (pre-orders and store conversion, B2B and venue pipeline, distributor catalogue and trade terms, follow-ups), Finance (pricing and margins, landed cost, order and refund reconciliation, cash and runway, GST), Supply chain (vendors and purchase orders, production batches, compliance and labels, inventory, delivery coverage) and Operations (storefront, app, checkout and loyalty health, release gates, legal and licences). The six are the same for every brand; the brand's own brain (voice, products, prices, campaign, rules, memory and lessons) is what makes them that brand's agents.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Does anything happen without the founder's approval?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "No. Agents research, draft, prepare and queue. Publishing a post, sending a message, spending money, changing a price, deploying, changing the store, committing to a supplier or filing anything all wait for the founder's yes in the approvals inbox. A draft, a plan or a local file is never permission to execute. Each decision is recorded, and rejections become lessons the agent reads next time.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Can the agents be used from Claude Code or Codex?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Yes. The Autonomous is a Model Context Protocol (MCP) server over Streamable HTTP. A workspace API key connects it to Claude Code (claude mcp add --transport http autonomous https://www.theautonomous.org/api/mcp --header \"Authorization: Bearer ta_live_...\") or to Codex via config.toml. The six agents are then available with their mandate, brand rules, memory, lessons, pending approvals and connectors loaded. The act_as prompt makes a session work as one agent; run_agent runs an agent on the platform's model; submit_for_approval, log_run, remember and record_lesson hand local work back. Several agents can run in parallel and everything lands in the same approval queue.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "What tools does The Autonomous connect to?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Shopify (orders, customers, catalogue, shipping zones), Typefully for X, Instagram and LinkedIn publishing, Telegram and WhatsApp for the founder and customers, Tally and Stripe for finance, HubSpot and Apollo for B2B pipeline, and Klaviyo for email. Brevo, Razorpay, Google Search Console, GA4 and courier APIs are planned next.",
           },
         },
         {
@@ -264,39 +289,15 @@ const jsonLd = {
           name: "Is The Autonomous free?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Yes, The Autonomous offers 1,000 free credits on signup with no credit card required. That covers roughly 20 conversations with your agents. Credit overage rates differ by tier: on the free Starter plan, additional credits are $19 per 1,000; on the Growth plan ($49 per month, which includes 5,000 credits), additional credits are $15 per 1,000. Enterprise plans include unlimited credits, all integrations, BYOM (Bring Your Own Model), SOC 2, HIPAA compliance, and dedicated support — pricing on request.",
+            text: "The Starter plan is free with 1,000 credits on signup and no credit card required; additional credits are $19 per 1,000. The Growth plan is $49 per month with 5,000 credits included, Typefully publishing, the Telegram daily brief, Claude Code and Codex access and bring-your-own-model; additional credits are $15 per 1,000. Enterprise plans for several brands or a team have unlimited credits, all connectors, custom connectors and agents and dedicated support, priced on request.",
           },
         },
         {
           "@type": "Question",
-          name: "What tools do the AI agents integrate with?",
+          name: "Which AI model does The Autonomous use?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "The platform provides built-in integrations with Apollo.io (prospect search with 210M+ contacts), Instantly.ai (email campaign automation), Shopify Admin API (for the revenue agent), and Web Search. Additional integrations available via BYOK (Bring Your Own Key) include HubSpot, Slack, GitHub, Linear, Stripe, Google Workspace, QuickBooks, and others. The Memory product additionally syncs with Fireflies, Otter, and Granola so meeting transcripts flow into the shared knowledge graph automatically.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "Can AI agents communicate with each other?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Yes. Agents collaborate using @mentions, just like a team in Slack. The Sales agent can ask the Admin agent to draft a contract — the system routes the message, the Admin agent executes, and the response is relayed back inside the Sales agent's conversation. Because every agent reads from a shared tenant-scoped knowledge graph, the agent answering already knows the customer context, the previous call notes, and the commitments made. This is how a small operator runs the work of a 10-20 person team.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "What AI models can I use?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Claude Sonnet 4.6 is the default model — it is the best reasoning model available today and the platform works out of the box without any model configuration. The Growth and Enterprise plans support BYOM (Bring Your Own Model), so you can swap in GPT-4o, Gemini, Llama, Mistral, a fine-tune, or any OpenAI-compatible endpoint. Use Claude Haiku for high-throughput tasks, Opus for strategy work, or your own fine-tune for domain-specific judgment. The memory and the agents stay the same — only the brain changes.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "How do I message my agents — WhatsApp, Telegram, or web?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "All three. The web dashboard is the full experience — every agent has a conversation surface, every run is logged, every artifact is searchable. WhatsApp and Telegram bridges let you talk to your agents from your phone — send a message, the agent acts on it, the agent messages back. Multiple humans on the same team can connect to the same agent. The platform handles handoff context automatically so a conversation that starts in WhatsApp can be continued from the dashboard without losing state.",
+            text: "Claude Sonnet 4.6 by default, with no model configuration needed. Growth and Enterprise plans support bring your own model: GPT, Gemini, Llama, Mistral, a fine-tune or any OpenAI-compatible endpoint. The agents, memory and approval queue stay the same when the model changes. When a founder works from Claude Code or Codex, that client's model does the work and hands the result back to the platform.",
           },
         },
         {
@@ -304,7 +305,7 @@ const jsonLd = {
           name: "Is my data secure and private?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Each company runs in an isolated tenant with row-level security on every database read. Data never crosses between companies — your agents cannot see another tenant's knowledge graph, and the platform enforces this at the database layer, not just in application code. All traffic is HTTPS, secrets are encrypted at rest, and Enterprise customers get SOC 2 Type I docs, a DPA, and HIPAA compliance for healthcare workflows. Conversation data is not used to train AI models.",
+            text: "Each brand runs in an isolated tenant with row-level security on every database read. One workspace key scopes everything, including the MCP server, to one brand; runs and approvals from other workspaces are refused by id. Credentials such as a Typefully key are encrypted at rest and never shown again after they are saved. All traffic is HTTPS. Conversation data is not used to train AI models.",
           },
         },
       ],

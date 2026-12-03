@@ -1,4 +1,4 @@
-# The Autonomous — AI Agents for Every Role in Your Company
+# The Autonomous — the AI operating system for D2C brands
 # https://www.theautonomous.org
 
 User-agent: *

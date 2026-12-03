@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "The Autonomous gives companies an AI workforce for every business function — Sales, Marketing, Accounting, HR, Legal, Strategy, Product, Engineering, and more. Built by Chainflux.",
+    "The Autonomous is the AI operating system for D2C brands: six standard agents for sales, marketing, finance, supply chain and operations, sharing your brand's brain, waiting for your approval. Built by Chainflux by running Soma end to end.",
   alternates: { canonical: "https://www.theautonomous.org/about" },
 };
 
@@ -17,14 +17,14 @@ export default function AboutPage() {
           About
         </p>
         <h1 className="font-[family-name:var(--font-serif)] text-4xl tracking-tight mb-4">
-          Your entire company, autonomous.
+          The AI operating system for D2C brands.
         </h1>
         <p className="text-lg text-neutral-600 leading-relaxed mb-12 max-w-[680px]">
-          The Autonomous gives companies an AI workforce for every business
-          function — Sales, Marketing, Accounting, HR, Legal, Strategy, Product,
-          Engineering, and more. Enter your website, get AI-powered
-          recommendations for which agents would have the highest impact, and
-          launch your AI workforce in under two minutes.
+          The Autonomous gives the founder of a consumer brand one place to run
+          sales, marketing, finance, supply chain and operations with AI. Six
+          standard agents share the brand&apos;s brain, propose the week&apos;s
+          work, and wait for the founder&apos;s yes before anything is
+          published, sent or spent.
         </p>
 
         <div className="prose prose-neutral max-w-none space-y-10 text-[15px] leading-relaxed text-neutral-600">
@@ -33,19 +33,21 @@ export default function AboutPage() {
               What we do
             </h2>
             <p className="mb-3">
-              The Autonomous is an AI-powered platform that enables companies to
-              run their entire business with AI agents for every workflow. Unlike
-              chatbots that answer questions and forget, our agents are
-              autonomous workers — they research, execute, report back, remember
-              everything, and get smarter over time.
+              A direct-to-consumer brand runs on a small, known set of tools: a
+              Shopify store, a social scheduler, an email tool, a ledger,
+              WhatsApp and Telegram. Because that surface is bounded, AI agents
+              can actually operate it rather than describe it. The Autonomous
+              wires six standard agents to those tools and to one shared brand
+              brain, and puts an approval queue between the agents and the
+              world.
             </p>
             <p>
-              Each agent comes pre-configured with role-specific skills, real
-              tool integrations like Apollo.io and Instantly.ai, persistent
-              memory, and the ability to collaborate with other agents via
-              @mentions. Every agent reads from and writes to one tenant-scoped
-              knowledge graph — so your Sales agent already knows what your
-              Strategy agent decided yesterday.
+              The agents are standard: CEO, Marketing, Sales, Finance, Supply
+              chain and Operations, each with a mandate, what it owns, what it
+              produces and the lines it never crosses. What makes them yours is
+              your brand&apos;s brain: voice, products, prices, campaign, rules,
+              memory and every lesson from your decisions. The same agents are
+              available as an MCP server inside Claude Code and Codex.
             </p>
           </section>
 
@@ -55,53 +57,58 @@ export default function AboutPage() {
             </h2>
             <ol className="space-y-3 list-decimal pl-5">
               <li>
-                <span className="font-medium text-primary">
-                  Enter your website.
-                </span>{" "}
-                Our AI analyzes your business — industry, team size, workflows,
-                and growth stage.
+                <span className="font-medium text-primary">Connect your brand.</span>{" "}
+                Enter your store URL. We read what you sell and how you sound,
+                and set up the six agents with your brand brain. Connect
+                Shopify, Typefully and Telegram when you are ready.
               </li>
               <li>
-                <span className="font-medium text-primary">
-                  Get agent recommendations.
-                </span>{" "}
-                We recommend which AI agents would have the highest impact for
-                your specific business.
+                <span className="font-medium text-primary">The agents propose.</span>{" "}
+                Marketing drafts posts, Finance reconciles orders and refunds,
+                Supply chain reports the batch. Anything needing a decision
+                lands in one inbox.
               </li>
               <li>
-                <span className="font-medium text-primary">
-                  Spawn your agents.
-                </span>{" "}
-                Select the roles you need — each agent arrives pre-configured
-                with the right skills, tools, and context.
+                <span className="font-medium text-primary">You approve.</span>{" "}
+                From the dashboard, Telegram or Claude Code. Every decision is
+                recorded and becomes a lesson.
               </li>
               <li>
-                <span className="font-medium text-primary">
-                  Connect via dashboard, WhatsApp, or Telegram.
-                </span>{" "}
-                Assign tasks, get updates, and make decisions wherever you
-                prefer.
+                <span className="font-medium text-primary">It executes and reports.</span>{" "}
+                Approved posts go to Typefully. Each morning the CEO agent
+                sends a brief: Done, Next, Blocked, Need from you, By.
               </li>
             </ol>
           </section>
 
           <section>
             <h2 className="font-[family-name:var(--font-serif)] text-2xl text-primary tracking-tight mb-3">
-              Built by Chainflux
+              Built by running Soma
             </h2>
             <p className="mb-3">
-              The Autonomous is built by Chainflux and founded by Abhinav
-              Ramesh. It is designed for traditional small businesses adopting
-              AI for the first time, as well as AI-native startups building
-              closed-loop operations from day one — so a non-technical business
-              owner can get AI agents working for their company in two minutes.
+              We do not build this in the abstract. Tenant one is{" "}
+              <a
+                href="https://getsoma.store"
+                className="text-accent-ink hover:underline"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Soma
+              </a>
+              , a non-alcoholic craft beer brand from Bangalore, run by the same
+              founder. Every feature has to earn its place by running a real
+              Soma workflow: drafting its posts inside its brand rules,
+              preparing its cash review, tracking its production batch,
+              briefing its founder. When the platform runs Soma end to end, it
+              is offered to similar brands.
             </p>
             <p>
-              Every agent runs on Claude Sonnet 4.6 by default, with Bring Your
-              Own Model support on Growth and Enterprise plans. Each company runs
-              in an isolated tenant with row-level security on every database
-              read, all traffic is encrypted, and customer data is never used to
-              train AI models.
+              The Autonomous is built by Chainflux and founded by Abhinav
+              Ramesh. Every agent runs on Claude Sonnet 4.6 by default, with
+              bring-your-own-model support. Each brand runs in an isolated
+              tenant with row-level security on every database read, credentials
+              are encrypted at rest, and customer data is never used to train
+              AI models.
             </p>
           </section>
 
@@ -110,7 +117,8 @@ export default function AboutPage() {
               Get in touch
             </h2>
             <p>
-              Questions, partnerships, or enterprise plans? Reach us at{" "}
+              Running a consumer brand and want to be among the first on the
+              platform? Reach us at{" "}
               <a
                 href="mailto:hello@theautonomous.org"
                 className="text-accent-ink hover:underline"
