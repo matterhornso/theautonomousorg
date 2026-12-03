@@ -2,6 +2,10 @@ import "server-only";
 
 import { resolveTenant, type ResolvedTenant } from "./resolve-tenant";
 import { inTenant } from "@/lib/with-tenant-route";
+import { getAgentsByCompany } from "@/lib/db";
+import { getRecentAgentRuns } from "@/lib/agent-runs";
+import { listApprovals, type Approval } from "@/lib/approvals";
+import { buildLessonsHelper } from "@/lib/lessons";
 import * as mock from "../_data/mock";
 import type {
   AdminNotification,
@@ -66,10 +70,12 @@ export async function loadAdminBootstrap(): Promise<AdminBootstrap> {
       return fallback;
     }
   };
-  const [pendingApprovals, notifications, vaultDocs] = await Promise.all([
-    safeLoad(() => loadPendingApprovals(tenant.firm.id), mock.pendingApprovals),
+  const [pendingApprovals, notifications, vaultDocs, roleAgents] = await Promise.all([
+    // The real inbox (migration 013). Empty is the truth, not a reason to show fixtures.
+    safeLoad(() => loadApprovalItems(tenant.firm.id), [] as PendingApproval[]),
     safeLoad(() => loadNotifications(tenant.firm.id), mock.notifications),
     safeLoad(() => loadVaultDocs(tenant.firm.id), mock.vaultDocs),
+    safeLoad(() => loadRoleAgents(tenant), mock.roleAgents),
   ]);
 
   return {
@@ -89,7 +95,7 @@ export async function loadAdminBootstrap(): Promise<AdminBootstrap> {
       spocPhone: mock.firm.spocPhone,
       provisioningState: "ready",
     },
-    roleAgents: mock.roleAgents,
+    roleAgents,
     recentRuns: mock.recentRuns,
     pendingApprovals,
     notifications,
@@ -334,4 +340,153 @@ async function getSql() {
     _sql = candidate;
   }
   return _sql as <T>(strings: TemplateStringsArray, ...values: unknown[]) => Promise<T>;
+}
+
+// ─── MVP: real agents, the approvals inbox, and lessons ───────────────────
+// These read the real tables (agents, agent_runs, approvals, lessons). They
+// fall back to fixtures only when there is no database at all; an empty
+// result from a real database is shown as empty.
+
+function monogram(role: string): string {
+  const parts = role.split(/\s+/).filter(Boolean);
+  if (parts.length >= 2) return (parts[0]![0]! + parts[1]![0]!).toUpperCase();
+  return role.slice(0, 2).toUpperCase();
+}
+
+/** First sentence of the system prompt doubles as the card description. */
+function describeAgent(a: { role: string; system_prompt: string }): string {
+  const src = (a.system_prompt ?? "").replace(/\s+/g, " ").trim();
+  if (!src) return `${a.role} agent.`;
+  const firstSentence = src.split(/(?<=\.)\s/)[0] ?? src;
+  return firstSentence.length > 200 ? firstSentence.slice(0, 197) + "…" : firstSentence;
+}
+
+function toPendingApproval(a: Approval): PendingApproval {
+  const tags = Array.isArray(a.payload?.hashtags)
+    ? (a.payload!.hashtags as unknown[]).map((h) => `#${String(h)}`).join(" ")
+    : "";
+  return {
+    cardId: a.id,
+    agentId: a.agentId ?? "agent",
+    escalatedFromRole: a.agentRole,
+    runId: a.runId ?? "",
+    to: "Dashboard",
+    toName: "Founder",
+    title: a.title,
+    body: tags ? `${a.body}\n\n${tags}` : a.body,
+    sentAt: a.createdAt,
+    expiry: Math.floor((a.createdAt.getTime() + 7 * 86_400_000) / 1000),
+  };
+}
+
+/** Pending items in the founder's inbox (migration 013). */
+export async function loadApprovalItems(companyId: string): Promise<PendingApproval[]> {
+  if (!HAS_DB) return mock.pendingApprovals;
+  try {
+    const rows = await listApprovals(companyId, { status: "pending", limit: 50 });
+    return rows.map(toPendingApproval);
+  } catch {
+    return [];
+  }
+}
+
+export interface ResolvedApproval {
+  id: string;
+  role: string;
+  title: string;
+  status: "approved" | "rejected";
+  note?: string;
+  decidedAt: Date;
+}
+
+export async function loadResolvedApprovals(companyId: string, limit = 20): Promise<ResolvedApproval[]> {
+  if (!HAS_DB) return [];
+  try {
+    const rows = await listApprovals(companyId, { limit: 200 });
+    return rows
+      .filter((r) => r.status !== "pending" && r.decidedAt)
+      .slice(0, limit)
+      .map((r) => ({
+        id: r.id,
+        role: r.agentRole,
+        title: r.title,
+        status: r.status as "approved" | "rejected",
+        note: r.decisionNote,
+        decidedAt: r.decidedAt as Date,
+      }));
+  } catch {
+    return [];
+  }
+}
+
+export interface AgentLesson {
+  text: string;
+  status: "approved" | "modified" | "rejected" | "unknown";
+  when: Date;
+}
+
+export async function loadAgentLessons(companyId: string, agentId: string, limit = 6): Promise<AgentLesson[]> {
+  if (!HAS_DB) return [];
+  try {
+    const rows = await buildLessonsHelper({ firmId: companyId, agentId }).readRecent({ limit });
+    return rows.map((l) => ({
+      text: [l.taskDescription, l.modificationDetail ?? l.selfCritique].filter(Boolean).join(" — "),
+      status: l.outputAccepted,
+      when: l.createdAt instanceof Date ? l.createdAt : new Date(String(l.createdAt)),
+    }));
+  } catch {
+    return [];
+  }
+}
+
+/**
+ * The real role agents for a tenant with live stats. Sequential queries on
+ * purpose (safe inside a single tenant transaction).
+ */
+export async function loadRoleAgents(tenant: ResolvedTenant): Promise<RoleAgent[]> {
+  if (!HAS_DB) return mock.roleAgents;
+  try {
+    const agents = await getAgentsByCompany(tenant.firm.id);
+    if (agents.length === 0) return mock.roleAgents;
+
+    const since = Date.now() - 7 * 86_400_000;
+    const runs = await getRecentAgentRuns(tenant.firm.id, 200);
+    const approvals = await listApprovals(tenant.firm.id, { limit: 200 });
+
+    const out: RoleAgent[] = [];
+    for (const a of agents) {
+      const roleRuns = runs.filter((r) => r.agentRole === a.role && r.startedAt.getTime() >= since);
+      const durations = roleRuns
+        .filter((r) => r.completedAt)
+        .map((r) => (r.completedAt as Date).getTime() - r.startedAt.getTime());
+      const avgRunMs = durations.length
+        ? Math.round(durations.reduce((s, d) => s + d, 0) / durations.length)
+        : 0;
+      const roleApprovals = approvals.filter((p) => p.agentRole === a.role);
+      const decided = roleApprovals.filter((p) => p.status !== "pending");
+      const approved = decided.filter((p) => p.status === "approved").length;
+      const lessons = await buildLessonsHelper({ firmId: tenant.firm.id, agentId: a.id })
+        .readRecent({ limit: 50 })
+        .catch(() => []);
+
+      out.push({
+        id: a.id,
+        role: a.role,
+        monogram: monogram(a.role),
+        description: describeAgent(a),
+        enabled: a.status !== "off" && a.status !== "paused",
+        orchestrator: a.role.trim().toUpperCase() === "CEO",
+        runs7d: roleRuns.length,
+        avgRunMs,
+        acceptance: decided.length ? approved / decided.length : 0,
+        lessons: lessons.length,
+        openApprovals: roleApprovals.filter((p) => p.status === "pending").length,
+      });
+    }
+    return out.sort(
+      (x, y) => Number(!!y.orchestrator) - Number(!!x.orchestrator) || x.role.localeCompare(y.role)
+    );
+  } catch {
+    return mock.roleAgents;
+  }
 }

@@ -13,19 +13,18 @@ import {
 import {
   ArrowUpRight,
   ClockIcon,
-  PlayIcon,
   MessageIcon,
   SparkleIcon,
   AgentsIcon,
 } from "../../_components/icons";
+import { recentRuns, slugify, type RunStatus } from "../../_data/mock";
 import {
-  recentRuns,
-  roleAgents,
-  slugify,
-  type RunStatus,
-} from "../../_data/mock";
-import { loadAgentRunsByRole } from "../../_lib/admin-data";
+  loadAgentRunsByRole,
+  loadRoleAgents,
+  loadAgentLessons,
+} from "../../_lib/admin-data";
 import { resolveTenant } from "../../_lib/resolve-tenant";
+import { RunNowButton } from "./_components/run-now-button";
 
 const statusMap: Record<
   RunStatus,
@@ -51,18 +50,23 @@ export default async function AgentRoleRunsPage({
   params: Promise<{ role: string }>;
 }) {
   const { role } = await params;
+  const tenant = await resolveTenant();
+  const roleAgents = await loadRoleAgents(tenant);
   const agent = roleAgents.find((r) => slugify(r.role) === role);
   if (!agent) notFound();
 
   // Try real agent_runs first; fall back to filtered mock when empty so the
   // UI keeps rendering before any real runs exist.
-  const tenant = await resolveTenant();
   const realRuns = await loadAgentRunsByRole(tenant.firm.id, agent.role, 30);
   const roleRuns =
     realRuns.length > 0
       ? realRuns
       : recentRuns.filter((r) => r.agentRole === agent.role);
-  const lessonsSample = mockLessons(agent.role);
+  const realLessons = await loadAgentLessons(tenant.firm.id, agent.id, 6);
+  const lessonsSample: MockLesson[] =
+    realLessons.length > 0
+      ? realLessons.map((l) => ({ text: l.text, status: l.status, when: daysAgo(l.when) }))
+      : mockLessons(agent.role);
 
   return (
     <div className="flex flex-col gap-12">
@@ -79,13 +83,10 @@ export default async function AgentRoleRunsPage({
         description={agent.description}
         rail={
           <>
-            <Button variant="outline" size="sm">
+            <Button variant="outline" size="sm" disabled title="Coming soon">
               Configure
             </Button>
-            <Button size="sm">
-              <PlayIcon className="w-4 h-4" />
-              Run now
-            </Button>
+            <RunNowButton agentId={agent.id} disabled={!agent.enabled} />
           </>
         }
       />
@@ -351,6 +352,13 @@ function mockLessons(role: string): MockLesson[] {
       },
     ]
   );
+}
+
+function daysAgo(d: Date): string {
+  const days = Math.floor((Date.now() - d.getTime()) / 86_400_000);
+  if (days <= 0) return "today";
+  if (days === 1) return "1d ago";
+  return `${days}d ago`;
 }
 
 function lessonTone(

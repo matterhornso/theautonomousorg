@@ -7,9 +7,13 @@ import {
   Button,
 } from "../_components/primitives";
 import { ArrowUpRight, FilterIcon, PlayIcon } from "../_components/icons";
-import { roleAgents, slugify } from "../_data/mock";
+import { slugify } from "../_data/mock";
+import { loadRoleAgents } from "../_lib/admin-data";
+import { resolveTenant } from "../_lib/resolve-tenant";
 
-export default function AgentsRolesPage() {
+export default async function AgentsRolesPage() {
+  const tenant = await resolveTenant();
+  const roleAgents = await loadRoleAgents(tenant);
   const ceo = roleAgents.find((r) => r.orchestrator);
   const others = roleAgents.filter((r) => !r.orchestrator);
   const enabled = roleAgents.filter((r) => r.enabled).length;
@@ -18,8 +22,8 @@ export default function AgentsRolesPage() {
     <div className="flex flex-col gap-12">
       <PageHeader
         eyebrow="Workforce"
-        title="Your AI workforce."
-        description={`${enabled} agents active across roles. Each role is a custom agent — same SDK, same Vault, same lessons loop. Click into a role to see runs, lessons, and config.`}
+        title={`${tenant.firm.name}'s AI workforce.`}
+        description={`${enabled} agents active. Each agent drafts work from the shared brain; you approve before anything goes out. Click into a role to see runs, lessons, and run it now.`}
         rail={
           <>
             <Button variant="outline" size="sm">
