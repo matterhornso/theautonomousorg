@@ -17,6 +17,7 @@ import { slugify, type PendingApproval } from "../_data/mock";
 import { loadApprovalItems, loadResolvedApprovals } from "../_lib/admin-data";
 import { resolveTenant } from "../_lib/resolve-tenant";
 import { DecideButtons } from "./_components/decide-buttons";
+import { PublishStatusCell } from "./_components/publish-status";
 
 /**
  * The founder's inbox. Every item here is something an agent proposed that
@@ -97,7 +98,7 @@ export default async function ApprovalsPage() {
       {/* ── Decided ───────────────────────────────────────────────── */}
       <Section
         title="Decided"
-        description="Your most recent decisions. Each one is also recorded as a lesson for the agent that drafted it."
+        description="Your most recent decisions. Each one is also recorded as a lesson for the agent that drafted it. Approved X posts are pushed to Typefully; Instagram copy is yours to post by hand."
       >
         {resolved.length === 0 ? (
           <div className="text-[14px] text-neutral-500 italic py-6 text-center">
@@ -108,7 +109,7 @@ export default async function ApprovalsPage() {
             {resolved.map((r) => (
               <li
                 key={r.id}
-                className="grid grid-cols-1 sm:grid-cols-[100px_minmax(0,1fr)_140px] items-center gap-4 px-6 py-3 -mx-6 hover:bg-[rgba(212,168,83,0.04)] transition-colors"
+                className="grid grid-cols-1 sm:grid-cols-[100px_minmax(0,1fr)_auto_140px] items-center gap-4 px-6 py-3 -mx-6 hover:bg-[rgba(212,168,83,0.04)] transition-colors"
               >
                 <Pill tone={r.status === "approved" ? "success" : "danger"}>{r.status}</Pill>
                 <div className="flex flex-col min-w-0">
@@ -119,7 +120,17 @@ export default async function ApprovalsPage() {
                   {r.note && (
                     <span className="text-[12.5px] text-neutral-500 truncate">“{r.note}”</span>
                   )}
+                  {r.status === "approved" && r.publishStatus === "manual" && (
+                    <span className="text-[12.5px] text-neutral-600 whitespace-pre-line mt-1 select-all">{r.body}</span>
+                  )}
                 </div>
+                <PublishStatusCell
+                  id={r.id}
+                  status={r.publishStatus}
+                  url={r.publishUrl}
+                  error={r.publishError}
+                  mode={r.publishMode}
+                />
                 <span className="text-[12.5px] text-right">
                   <ClockIcon className="w-3.5 h-3.5 inline-block mr-1 text-neutral-400" />
                   <RelativeTime ts={r.decidedAt} />

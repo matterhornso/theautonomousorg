@@ -24,7 +24,7 @@ In:
 5. The approvals inbox: each draft post is an approval item. Approve or reject, with the decision recorded.
 
 Out (the next increments, in order):
-- MVP+1: approved posts are pushed to Typefully as drafts (first real external execution).
+- MVP+1 (built, see below): approved posts are pushed to Typefully (first real external execution).
 - MVP+2: the daily brief, on the dashboard and Telegram.
 - MVP+3: homepage repositioning to "the AI OS for D2C brands."
 - Everything else in the full plan.
@@ -58,3 +58,15 @@ Each step is small, verified (`tsc`, tests, build) and committed before the next
 ## What I need from the founder
 - A yes to rename the current workspace to Soma (it is the only company in the database today).
 - To actually use the inbox on the first run and tell me what is wrong with the drafts. That feedback is the product.
+
+## MVP+1: approved posts go to Typefully (built)
+
+The founder's yes is the permission; after the yes, the platform acts. First executor: an approved X post is pushed to the tenant's Typefully account.
+
+- `migrations/014_approvals_publish.sql` adds `publish_status` (pending, published, manual, failed), `publish_ref`, `publish_error`, `published_at` to `approvals`. Execution is recorded separately from the decision, so a failed push never un-approves anything and can be retried.
+- `src/lib/typefully.ts`: Typefully API v2 client (Bearer auth, `GET /v2/social-sets`, `POST /v2/social-sets/{id}/drafts`). Per-tenant connection stored encrypted in `user_api_keys` as one JSON blob (key, social set, mode). Modes: save as Typefully draft (default), schedule in next free slot, publish now.
+- `src/lib/publish-approval.ts`: decides what to do with an approved social post. X goes to Typefully. Instagram has no Typefully channel, so it is marked "post by hand" and the approved copy is shown in the Decided list. Not connected also means "post by hand".
+- `POST /api/approvals/[id]/decide` now executes on approve and returns the outcome. `POST /api/approvals/[id]/publish` retries. `/api/typefully/connect` (GET, POST, PATCH, DELETE) connects the account; the key is verified against Typefully and never echoed back.
+- Integrations page: a Publishing section with the Typefully card (connect, pick the social set if the key has several, choose the mode, disconnect). Approvals page: the Decided list shows Typefully draft / Scheduled / Published with a link, Post by hand with the copy, or Push failed with Retry.
+
+Founder steps to turn it on: apply migration 014, create a Typefully v2 API key (Settings → API), paste it under Integrations → Publishing, approve a draft.

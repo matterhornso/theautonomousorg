@@ -25,16 +25,25 @@ export function DecideButtons({ id, size = "sm" }: { id: string; size?: "sm" | "
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ decision, note: decision === "rejected" ? note : undefined }),
       });
-      const data = (await res.json()) as { error?: string };
+      const data = (await res.json()) as {
+        error?: string;
+        publish?: { status: "pending" | "published" | "manual" | "failed"; message: string } | null;
+      };
       if (!res.ok) {
         toast({ title: "Could not record decision", body: data.error ?? `HTTP ${res.status}`, tone: "danger" });
         return;
       }
-      toast({
-        title: decision === "approved" ? "Approved" : "Rejected",
-        body: decision === "approved" ? "Recorded. The agent will keep this angle." : "Recorded as a lesson for the agent.",
-        tone: decision === "approved" ? "success" : "warning",
-      });
+      if (decision === "rejected") {
+        toast({ title: "Rejected", body: "Recorded as a lesson for the agent.", tone: "warning" });
+      } else if (data.publish?.status === "published") {
+        toast({ title: "Approved · pushed to Typefully", body: data.publish.message, tone: "success" });
+      } else if (data.publish?.status === "failed") {
+        toast({ title: "Approved, but the push failed", body: `${data.publish.message} You can retry from the Decided list.`, tone: "danger" });
+      } else if (data.publish?.status === "manual") {
+        toast({ title: "Approved · post by hand", body: data.publish.message, tone: "info" });
+      } else {
+        toast({ title: "Approved", body: "Recorded. The agent will keep this angle.", tone: "success" });
+      }
       setRejecting(false);
       setNote("");
       router.refresh();

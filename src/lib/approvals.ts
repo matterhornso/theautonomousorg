@@ -10,6 +10,15 @@ import { randomUUID } from "crypto";
 
 export type ApprovalStatus = "pending" | "approved" | "rejected";
 
+/**
+ * What happened AFTER the founder's yes (migration 014):
+ *   pending   — approved, execution not attempted yet
+ *   published — handed to the external tool; publishRef has the details
+ *   manual    — approved, but no connected tool posts this channel
+ *   failed    — the external call failed; publishError says why; retryable
+ */
+export type PublishStatus = "pending" | "published" | "manual" | "failed";
+
 export interface Approval {
   id: string;
   companyId: string;
@@ -25,6 +34,10 @@ export interface Approval {
   decidedBy?: string;
   decidedAt?: Date;
   createdAt: Date;
+  publishStatus?: PublishStatus;
+  publishRef?: Record<string, unknown>;
+  publishError?: string;
+  publishedAt?: Date;
 }
 
 interface ApprovalRow {
@@ -42,6 +55,10 @@ interface ApprovalRow {
   decided_by: string | null;
   decided_at: Date | null;
   created_at: Date;
+  publish_status?: PublishStatus | null;
+  publish_ref?: Record<string, unknown> | null;
+  publish_error?: string | null;
+  published_at?: Date | null;
 }
 
 function mapRow(r: ApprovalRow): Approval {
@@ -60,6 +77,10 @@ function mapRow(r: ApprovalRow): Approval {
     decidedBy: r.decided_by ?? undefined,
     decidedAt: r.decided_at ?? undefined,
     createdAt: r.created_at,
+    publishStatus: r.publish_status ?? undefined,
+    publishRef: r.publish_ref ?? undefined,
+    publishError: r.publish_error ?? undefined,
+    publishedAt: r.published_at ?? undefined,
   };
 }
 
@@ -139,18 +160,49 @@ export async function decideApproval(input: {
   decision: "approved" | "rejected";
   note?: string;
   decidedBy: string;
+  /** True when something will execute this approval (see publish-approval.ts). */
+  executable?: boolean;
 }): Promise<Approval | null> {
   const sql = await getSql();
   if (!sql) return null;
+  // An approval that has an executor starts in publish_status 'pending' so a
+  // crash between the decision and the push is visible and retryable.
+  const publishStatus: PublishStatus | null =
+    input.decision === "approved" && input.executable ? "pending" : null;
   const rows = (await sql`
     UPDATE approvals SET
       status = ${input.decision},
       decision_note = ${input.note ?? null},
       decided_by = ${input.decidedBy},
-      decided_at = NOW()
+      decided_at = NOW(),
+      publish_status = ${publishStatus}
     WHERE id = ${input.id}
       AND company_id = ${input.companyId}
       AND status = 'pending'
+    RETURNING *
+  `) as ApprovalRow[];
+  return rows[0] ? mapRow(rows[0]) : null;
+}
+
+/** Record the outcome of executing an approved item (push to Typefully etc.). */
+export async function recordPublishResult(input: {
+  id: string;
+  companyId: string;
+  status: PublishStatus;
+  ref?: Record<string, unknown>;
+  error?: string;
+}): Promise<Approval | null> {
+  const sql = await getSql();
+  if (!sql) return null;
+  const rows = (await sql`
+    UPDATE approvals SET
+      publish_status = ${input.status},
+      publish_ref = ${input.ref ? JSON.stringify(input.ref) : null}::jsonb,
+      publish_error = ${input.error ?? null},
+      published_at = ${input.status === "published" ? new Date() : null}
+    WHERE id = ${input.id}
+      AND company_id = ${input.companyId}
+      AND status = 'approved'
     RETURNING *
   `) as ApprovalRow[];
   return rows[0] ? mapRow(rows[0]) : null;

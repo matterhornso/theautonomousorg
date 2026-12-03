@@ -11,6 +11,8 @@ import { FlowIcon, ArrowUpRight, BrainIcon } from "../_components/icons";
 import { integrations, type IntegrationStatus } from "../_data/mock";
 import { resolveTenant } from "../_lib/resolve-tenant";
 import { getLLMConfigForCompany } from "@/lib/llm-router";
+import { getTypefullyConfigForCompany } from "@/lib/typefully";
+import { TypefullyConnect } from "./_components/typefully-connect";
 
 const statusMap: Record<
   IntegrationStatus,
@@ -40,7 +42,8 @@ const PROVIDER_LABEL: Record<string, string> = {
 export default async function IntegrationsPage() {
   const tenant = await resolveTenant();
   const llm = await getLLMConfigForCompany(tenant.firm.id);
-  const connected = integrations.filter((i) => i.status === "connected").length;
+  const typefully = await getTypefullyConfigForCompany(tenant.firm.id);
+  const connected = integrations.filter((i) => i.status === "connected").length + (typefully ? 1 : 0);
   const needsAttention = integrations.filter(
     (i) => i.status === "needs_auth" || i.status === "stale"
   ).length;
@@ -159,6 +162,28 @@ export default async function IntegrationsPage() {
             <Code>{`apiKey`}</Code> as JSON{" "}
             <Code>{`{ apiKey, baseURL, model }`}</Code>.
           </p>
+        </div>
+      </Section>
+
+      {/* ── Publishing (MVP+1) ─────────────────────────────────────── */}
+      <Section
+        title="Publishing"
+        description="Where approved posts go. The founder's yes is the permission; this is the hand that does it."
+      >
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <TypefullyConnect
+            companyId={tenant.firm.id}
+            initial={
+              typefully
+                ? {
+                    connected: true,
+                    socialSetId: typefully.socialSetId,
+                    socialSetName: typefully.socialSetName ?? null,
+                    mode: typefully.mode,
+                  }
+                : { connected: false }
+            }
+          />
         </div>
       </Section>
 

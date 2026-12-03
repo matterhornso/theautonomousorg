@@ -14,6 +14,7 @@ import { auth } from "@clerk/nextjs/server";
 import { assertCompanyOwnership } from "@/lib/auth-helpers";
 import { getApproval, decideApproval } from "@/lib/approvals";
 import { buildLessonsHelper } from "@/lib/lessons";
+import { hasExecutor, publishApproval } from "@/lib/publish-approval";
 
 export async function POST(
   request: NextRequest,
@@ -47,10 +48,16 @@ export async function POST(
     decision,
     note,
     decidedBy: userId,
+    executable: hasExecutor(approval.kind),
   });
   if (!updated) {
     return NextResponse.json({ error: "Already decided" }, { status: 409 });
   }
+
+  // MVP+1: the yes is the permission. Execute it (today: social_post →
+  // Typefully). Failures are recorded on the row and retryable; they never
+  // undo the decision.
+  const publish = decision === "approved" ? await publishApproval(updated) : null;
 
   // The closed loop: every founder decision becomes a lesson the agent reads
   // before its next run.
@@ -72,5 +79,5 @@ export async function POST(
     }
   }
 
-  return NextResponse.json({ ok: true, approval: updated });
+  return NextResponse.json({ ok: true, approval: updated, publish });
 }
